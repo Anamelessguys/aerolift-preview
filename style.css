@@ -76,3 +76,20 @@ html:lang(zh) body{font-family:Arial,"Microsoft Yahei",sans-serif}html:lang(zh) 
 @media(max-width:760px) and (orientation:portrait){html:lang(de) .intro h1{font-size:min(9vw,4.8svh)}html:lang(de) .intro h1 br:first-child,html:lang(zh) .intro h1 br:first-child{display:block}html:lang(de) .intro p{font-size:min(3.6vw,1.85svh)}html:lang(de) .scene{width:min(104vw,43svh);bottom:8svh}html:lang(zh) .intro h1{font-size:6.4svh}html:lang(zh) .intro p{max-width:19em}}
 @media(max-width:360px){.bar .brand{font-size:15px}.bar .brand svg{width:26px}.languages{margin-right:0}.bar .solid{padding:0 6px}}
 
+
+/* Allocate equal free space before, between and after desktop navigation items. */
+@media(min-width:1121px){
+ .bar{justify-content:flex-start}
+ .bar nav{flex:1;justify-content:space-evenly;gap:0;font-size:clamp(14px,1.1vw,16px)}
+ .bar .expand{width:16px;justify-items:end;padding-right:2px}
+ .bar .languages{margin-right:clamp(18px,2vw,32px)}
+ .bar .languages summary{padding-inline:0}
+ .bar .group>a{line-height:22px}
+}
+
+@media(min-width:1121px) and (max-width:1210px){
+ html:lang(de) .bar{width:96%}
+ html:lang(de) .bar nav{font-size:13px}
+ html:lang(de) .bar .solid{font-size:14px;padding-inline:12px}
+ html:lang(de) .bar .languages{margin-right:14px}
+}
