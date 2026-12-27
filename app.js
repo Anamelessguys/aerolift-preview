@@ -7,11 +7,15 @@ function pic(x,i,c){
 }
 if($('#home')){
 $('#objects').innerHTML=exhibits.map((x,i)=>pic(x,i,'object')).join('');
+const bases=all('.scene .base');
 const home=$('#home'),objs=all('.object'),count=objs.length;
 let current=-1;
 function show(i){
  if(current===i)return;
  current=i;
+ const baseIndex=i % bases.length;
+ bases.forEach((img,k)=>{img.classList.toggle('activeBase',k===baseIndex);img.setAttribute('aria-hidden',k!==baseIndex)});
+ $('.scene').classList.toggle('lit',baseIndex===1);
  objs.forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('past',k<i);el.setAttribute('aria-hidden',k!==i)});
  $('#caption').innerHTML='<span>0'+(i+1)+' / 0'+count+'</span>'+exhibits[i].name;
 }
