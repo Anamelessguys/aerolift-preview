@@ -2,8 +2,7 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const assetBase=new URL('.',document.currentScript.src);
 const arrow='<svg class="up"><use href="#arrow"/></svg>';
 function pic(x,i,c){
- const bg=x.image?'background:url("'+x.image+'") center / contain no-repeat':'background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100)+'%';
- return '<div class="'+c+' n'+i+'" style=\''+bg+'\' role="img" aria-label="'+x.name+'"></div>'
+ return '<div class="'+c+' n'+i+'"><img src="'+new URL(x.image,assetBase).href+'" alt="'+x.name+'"></div>'
 }
 if($('#home')){
 $('#objects').innerHTML=exhibits.map((x,i)=>pic(x,i,'object')).join('');
@@ -67,7 +66,7 @@ function cards(target,list,c){
  if(!$(target))return;
  list.forEach((x,i)=>{
  const b=document.createElement('a');b.className='card';
- b.innerHTML=(x.use?'<div class="sceneCard n'+i+'"></div>':'<div class="productPhoto"><img loading="lazy" alt="" src="'+new URL(x.photos[0],assetBase).href+'"></div>')+arrow+(x.type?x.name:x.use)+(x.type?'<small>'+x.type+'</small>':'');
+ b.innerHTML=(x.use?pic(x,i,'sceneCard'):'<div class="productPhoto"><img loading="lazy" alt="" src="'+new URL(x.photos[0],assetBase).href+'"></div>')+arrow+(x.type?x.name:x.use)+(x.type?'<small>'+x.type+'</small>':'');
  b.href=(x.type?'product-':'application-')+i+'.html';
  $(target).append(b)
  })
